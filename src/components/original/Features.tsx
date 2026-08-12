@@ -12,27 +12,24 @@ export const Features: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 px-4 max-w-7xl mx-auto" id="features">
-      <div className="text-center mb-16">
-        <span className="text-xs font-semibold uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
-          Возможности
-        </span>
-        <h2 className="text-3xl md:text-5xl font-bold mt-4 text-white">
-          Всё для контента в одной платформе
+    <section className="py-16 px-4 max-w-7xl mx-auto" id="features">
+      <div className="text-center mb-12">
+        <h2 className="text-3xl md:text-5xl font-semibold text-black tracking-tight mb-3">
+          Возможности платформы
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {items.map((feat, idx) => {
           const Icon = feat.icon;
           return (
-            <div key={idx} className="snap-card rounded-2xl p-8 flex flex-col justify-between">
+            <div key={idx} className="snap-card p-6 flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-xl bg-indigo-600/10 border border-indigo-600/20 text-indigo-400 flex items-center justify-center mb-6">
-                  <Icon className="w-6 h-6" />
+                <div className="w-10 h-10 rounded-xl bg-[#F5F5F7] border border-black/5 text-black flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">{feat.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{feat.desc}</p>
+                <h3 className="text-base font-bold text-black mb-1">{feat.title}</h3>
+                <p className="text-[#5A5B62] text-xs leading-relaxed">{feat.desc}</p>
               </div>
             </div>
           );

@@ -6,11 +6,11 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Button: React.FC<ButtonProps> = ({ variant = 'primary', children, className = '', ...props }) => {
-  const base = "px-6 py-3 rounded-xl font-medium transition-all focus:outline-none flex items-center justify-center gap-2";
+  const base = "px-5 py-2.5 rounded-xl font-semibold text-xs transition-all focus:outline-none flex items-center justify-center gap-2 cursor-pointer";
   const variants = {
-    primary: "bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30",
-    secondary: "bg-white/10 hover:bg-white/20 text-white",
-    outline: "bg-transparent hover:bg-white/5 text-white border border-white/10",
+    primary: "snap-btn-primary shadow-sm",
+    secondary: "bg-[#F5F5F7] hover:bg-zinc-200 text-black",
+    outline: "bg-white hover:bg-zinc-50 text-black border border-black/10",
   };
 
   return (

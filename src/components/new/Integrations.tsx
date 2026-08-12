@@ -25,26 +25,23 @@ export const Integrations: React.FC = () => {
     : items.filter(item => item.category === activeCategory);
 
   return (
-    <section className="py-20 px-4 max-w-7xl mx-auto" id="integrations">
-      <div className="text-center mb-12">
-        <span className="text-xs font-semibold uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
-          Экосистема
-        </span>
-        <h2 className="text-3xl md:text-5xl font-bold mt-4 mb-4 text-white">
+    <section className="py-16 px-4 max-w-7xl mx-auto" id="integrations">
+      <div className="text-center mb-10">
+        <h2 className="text-3xl md:text-5xl font-semibold text-black tracking-tight mb-3">
           Бесшовная интеграция с вашим стеком
         </h2>
-        <p className="text-gray-400 max-w-2xl mx-auto text-base md:text-lg">
-          Подключайте привычные инструменты работы с дизайном, аналитикой и данными в пару кликов.
+        <p className="text-[#5A5B62] max-w-2xl mx-auto text-base md:text-lg">
+          Подключайте привычные инструменты работы с дизайном, аналитикой и данными.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 activeCategory === cat.id
-                  ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-                  : 'bg-white/5 text-gray-400 hover:text-white border border-white/5'
+                  ? 'bg-black text-white shadow-sm'
+                  : 'bg-white text-[#5A5B62] border border-black/5 hover:border-black/20'
               }`}
             >
               {cat.label}
@@ -57,24 +54,24 @@ export const Integrations: React.FC = () => {
         {filtered.map((item) => {
           const Icon = item.icon;
           return (
-            <div key={item.name} className="snap-card rounded-2xl p-6 flex flex-col justify-between">
+            <div key={item.name} className="snap-card p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-                    <Icon className="w-6 h-6" />
+                  <div className="w-10 h-10 rounded-xl bg-[#F5F5F7] border border-black/5 flex items-center justify-center text-black">
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <span className={`text-xs px-2.5 py-1 rounded-full border font-medium ${
+                  <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border ${
                     item.status === 'Готово' 
-                      ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
                       : item.status === 'Бета'
-                      ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-                      : 'bg-gray-500/10 text-gray-400 border-gray-500/20'
+                      ? 'bg-amber-50 text-amber-700 border-amber-200'
+                      : 'bg-gray-100 text-gray-600 border-gray-200'
                   }`}>
                     {item.status}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-white mb-2">{item.name}</h3>
-                <p className="text-gray-400 text-sm">{item.desc}</p>
+                <h3 className="text-base font-bold text-black mb-1">{item.name}</h3>
+                <p className="text-[#5A5B62] text-xs leading-relaxed">{item.desc}</p>
               </div>
             </div>
           );

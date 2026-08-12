@@ -6,7 +6,7 @@ interface BadgeProps {
 
 export const Badge: React.FC<BadgeProps> = ({ children }) => {
   return (
-    <span className="text-xs font-semibold uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+    <span className="text-[10px] font-bold uppercase tracking-widest text-black bg-white px-3 py-1 rounded-full border border-black/10 shadow-xs">
       {children}
     </span>
   );

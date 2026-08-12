@@ -13,8 +13,9 @@ import { ContactForm } from './components/new/ContactForm';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#0B0C10] text-gray-100 selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-[#F2F2F4] text-black selection:bg-black selection:text-white">
       <Header />
+      
       <main>
         <Hero />
         <Features />
