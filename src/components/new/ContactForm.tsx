@@ -9,18 +9,27 @@ export const ContactForm: React.FC = () => {
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
-    if (!formData.name.trim()) newErrors.name = 'Укажите ваше имя';
-    if (!formData.email.trim()) {
-      newErrors.email = 'Укажите email';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Введите корректный email';
+    
+    if (!formData.name.trim()) {
+      newErrors.name = 'Укажите ваше имя';
     }
-    if (!formData.message.trim()) newErrors.message = 'Напишите ваш вопрос или задачу';
+    
+    if (!formData.email.trim()) {
+      newErrors.email = 'Укажите ваш email';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = 'Введите корректный email (например, name@domain.com)';
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = 'Напишите ваше сообщение или задачу';
+    }
+
     return newErrors;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -69,7 +78,7 @@ export const ContactForm: React.FC = () => {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} noValidate className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-2">
@@ -78,15 +87,18 @@ export const ContactForm: React.FC = () => {
                 <input
                   type="text"
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, name: e.target.value });
+                    if (errors.name) setErrors({ ...errors, name: '' });
+                  }}
                   placeholder="Алексей"
                   className={`w-full bg-white/5 border ${
-                    errors.name ? 'border-rose-500' : 'border-white/10 focus:border-indigo-500'
+                    errors.name ? 'border-rose-500 focus:ring-1 focus:ring-rose-500' : 'border-white/10 focus:border-indigo-500'
                   } rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors`}
                 />
                 {errors.name && (
-                  <p className="text-rose-400 text-xs mt-1 flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" /> {errors.name}
+                  <p className="text-rose-400 text-xs mt-1.5 flex items-center gap-1.5 font-medium">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {errors.name}
                   </p>
                 )}
               </div>
@@ -98,15 +110,18 @@ export const ContactForm: React.FC = () => {
                 <input
                   type="email"
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, email: e.target.value });
+                    if (errors.email) setErrors({ ...errors, email: '' });
+                  }}
                   placeholder="alex@company.com"
                   className={`w-full bg-white/5 border ${
-                    errors.email ? 'border-rose-500' : 'border-white/10 focus:border-indigo-500'
+                    errors.email ? 'border-rose-500 focus:ring-1 focus:ring-rose-500' : 'border-white/10 focus:border-indigo-500'
                   } rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors`}
                 />
                 {errors.email && (
-                  <p className="text-rose-400 text-xs mt-1 flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" /> {errors.email}
+                  <p className="text-rose-400 text-xs mt-1.5 flex items-center gap-1.5 font-medium">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {errors.email}
                   </p>
                 )}
               </div>
@@ -132,15 +147,18 @@ export const ContactForm: React.FC = () => {
               <textarea
                 rows={4}
                 value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                onChange={(e) => {
+                  setFormData({ ...formData, message: e.target.value });
+                  if (errors.message) setErrors({ ...errors, message: '' });
+                }}
                 placeholder="Расскажите о вашем продукте..."
                 className={`w-full bg-white/5 border ${
-                  errors.message ? 'border-rose-500' : 'border-white/10 focus:border-indigo-500'
+                  errors.message ? 'border-rose-500 focus:ring-1 focus:ring-rose-500' : 'border-white/10 focus:border-indigo-500'
                 } rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none transition-colors resize-none`}
               />
               {errors.message && (
-                <p className="text-rose-400 text-xs mt-1 flex items-center gap-1">
-                  <AlertCircle className="w-3 h-3" /> {errors.message}
+                <p className="text-rose-400 text-xs mt-1.5 flex items-center gap-1.5 font-medium">
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {errors.message}
                 </p>
               )}
             </div>
@@ -148,7 +166,7 @@ export const ContactForm: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2"
+              className="w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 cursor-pointer"
             >
               {isSubmitting ? (
                 <span>Отправка...</span>
